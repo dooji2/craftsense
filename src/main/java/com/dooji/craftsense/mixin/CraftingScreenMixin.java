@@ -70,7 +70,7 @@ public abstract class CraftingScreenMixin {
     private long lastMouseClickTime = 0;
 
     @Inject(method = "extractSlots", at = @At("HEAD"))
-    private void renderCraftingPrediction(GuiGraphicsExtractor context, int mouseX, int mouseY, CallbackInfo ci) {
+    private void renderCraftingPrediction(GuiGraphicsExtractor context, CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         if (!(client.gui.screen() instanceof CraftingScreen) && !(client.gui.screen() instanceof InventoryScreen)) {
             return;
@@ -114,8 +114,8 @@ public abstract class CraftingScreenMixin {
         resultSlotX = screenX + resultSlot.x;
         resultSlotY = screenY + resultSlot.y;
 
-        context.pose().pushMatrix();
-        context.pose().translate(-screenX, -screenY);
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
 
         if (cachedLastCraftedRecipe.isPresent()) {
             CraftingRecipe recipe = cachedLastCraftedRecipe.get();
@@ -126,7 +126,6 @@ public abstract class CraftingScreenMixin {
 
                 ItemStack resultStack = CraftingPredictor.getResult(recipe, world);
                 renderGhostItem(context, resultStack, resultSlotX, resultSlotY, 0.2f, mouseX, mouseY, true);
-                context.pose().popMatrix();
                 return;
             }
         }
@@ -148,8 +147,6 @@ public abstract class CraftingScreenMixin {
                 }
             }
         }
-
-        context.pose().popMatrix();
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

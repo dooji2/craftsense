@@ -4,9 +4,9 @@ import com.dooji.craftsense.manager.CategoryHabitsTracker;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -66,7 +66,7 @@ public class CraftSenseStatsListWidget extends ObjectSelectionList<CraftSenseSta
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             int x = getX();
             int y = getY();
             int width = getWidth();
@@ -77,7 +77,7 @@ public class CraftSenseStatsListWidget extends ObjectSelectionList<CraftSenseSta
             String value = String.valueOf(count);
             int valueX = x + width - minecraft.font.width(value) - 3;
 
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("container/slot"), getContentX(), getContentY(), 18, 18);
+            context.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("container/slot"), getContentX(), getContentY(), 18, 18);
             context.fakeItem(item.getDefaultInstance(), getContentX() + 1, getContentY() + 1);
             context.enableScissor(x + 24, y, valueX - 4, y + height);
             context.text(minecraft.font, item.getName(item.getDefaultInstance()), x + 24, textY, color);
